@@ -18,7 +18,7 @@ def audit_the_vow() -> str:
 
 
 def ledger_rules(entry: str) -> None:
-    if len(entry) > 160:
+    if not 0 < len(entry) <= 160:
         raise ValueError("entry must fit within 160 characters")
     if "\n" in entry or "\r" in entry:
         raise ValueError("the audit fits on one line")
