@@ -1,43 +1,40 @@
-"""January optimism, audited.
+"""Emergency-broccoli protocol: emit one already-broken resolution.
 
-A tiny ledger of one resolution and the exact moment it folded.
+The joke lives in the gap between four heroic minutes of discipline
+and the cupcake that was, frankly, premeditated.
 """
 
-import os.path
+from pathlib import Path
 
-VOW = "no more snoozing my alarm"
-FOLD_MOMENT = "January 1st, 9:04 AM"
-EXCUSE_LEDGER = "the snooze button was warm and my willpower was still on holiday"
+# The whole entry. One line, no sequel, no apology tour.
+CUPCAKE_CONFESSION = (
+    "My 2026 resolution was no sugar, so at 12:04 a.m. I celebrated "
+    "surviving four minutes with a cupcake I'd labeled 'emergency broccoli.'"
+)
 
-
-def audit_the_vow() -> str:
-    return (
-        f"I resolved {VOW}, then broke it on {FOLD_MOMENT} "
-        f"because {EXCUSE_LEDGER}."
-    )
+OUTPUT_FILE = Path("/output/entry.txt")
+MAX_CHARS = 160
 
 
-def ledger_rules(entry: str) -> None:
-    if not 0 < len(entry) <= 160:
-        raise ValueError("entry must fit within 160 characters")
-    if "\n" in entry or "\r" in entry:
-        raise ValueError("the audit fits on one line")
-    if "resolved" not in entry or "broke" not in entry:
-        raise ValueError("both the vow and the break must appear")
-    if "January" not in entry:
-        raise ValueError("the break must be dated to January")
+def check_the_damage(line: str) -> str:
+    """Refuse anything that is not a single, contest-sized line."""
+    if "\n" in line or "\r" in line:
+        raise ValueError("The confession must stay on one line.")
+    if not line.strip():
+        raise ValueError("An empty resolution is cheating.")
+    if line != line.strip():
+        raise ValueError("No padding the confession with stray spaces.")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"Too long: {len(line)} characters, limit {MAX_CHARS}.")
+    return line
 
 
-def file_the_report() -> None:
-    entry = audit_the_vow()
-    ledger_rules(entry)
-    folder = "/output"
-    if not os.path.isdir(folder):
-        os.makedirs(folder)
-    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as ledger:
-        ledger.write(entry + "\n")
-    print(entry)
+def serve_the_cupcake() -> None:
+    line = check_the_damage(CUPCAKE_CONFESSION)
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(line + "\n", encoding="utf-8")
+    print(line)
 
 
 if __name__ == "__main__":
-    file_the_report()
+    serve_the_cupcake()
